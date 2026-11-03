@@ -1,3 +1,326 @@
-hello world
-new line
 
+# ==================================================
+# EXPERIMENT 1: GIT REPOSITORY AND .gitignore
+# ==================================================
+
+# Create repository
+mkdir my-project
+cd my-project
+git init
+
+# Configure Git
+git config --global user.name "Dhivagar"
+git config --global user.email "dhivagark2007@gmail.com"
+git config --list
+
+# Create source file
+touch exp1.txt
+vi exp1.txt
+ls -la
+
+# Check and stage file
+git status
+git add exp1.txt
+git status
+
+# Commit source file
+git commit -m "Add main source file"
+
+# Create .gitignore
+touch .gitignore
+vi .gitignore
+
+# Enter temporary-file and log-file patterns in .gitignore
+# Save and close the file
+
+git add .gitignore
+git commit -m "Add gitignore for temporary and log files"
+
+# Create temporary and log files
+touch test.temp
+touch application.log
+touch backup.tmp
+
+# Verify ignored files
+git status
+git ls-files
+git status --ignored
+
+# FINAL OUTPUT:
+# Ignored files should not be tracked by Git.
+
+
+# ==================================================
+# EXPERIMENT 2: BRANCHING AND MERGING
+# ==================================================
+
+# Create repository
+mkdir Git-Project
+cd Git-Project
+git init
+
+# Configure Git
+git config --global user.name "Dhivagar"
+git config --global user.email "dhivagark2007@gmail.com"
+git config --list
+
+# Create main file
+touch project.txt
+vi project.txt
+git add project.txt
+git status
+git commit -m "Add main source file"
+
+# Create feature branch
+git branch
+git branch feature-branch
+git checkout feature-branch
+
+# Create feature file
+touch feature.txt
+vi feature.txt
+cat feature.txt
+
+# Stage and commit feature
+git add feature.txt
+git status
+git commit -m "Add new feature"
+
+# Display commit history
+git log --oneline
+
+# Merge feature branch into master
+git checkout master
+git merge feature-branch
+
+# Verify files and commit history
+ls
+git log --oneline --graph --all
+
+# FINAL OUTPUT:
+# Feature branch successfully merged into master.
+
+
+# ==================================================
+# EXPERIMENT 3: GIT STASH
+# ==================================================
+
+# Enter repository
+cd Git-Project
+git status
+
+# Modify tracked file
+notepad project.txt
+
+# Examine modifications
+git status
+git diff
+
+# Temporarily save modifications
+git stash push -m "Save temporary file"
+git stash list
+
+# Switch branches
+git switch feature-branch
+git switch master
+
+# Restore saved modifications
+git stash pop
+
+# Verify restored modifications
+git status
+git diff
+
+# FINAL OUTPUT:
+# Stashed modifications restored to master.
+
+
+# ==================================================
+# EXPERIMENT 4: FETCH, REBASE AND CONFLICT RESOLUTION
+# ==================================================
+
+# Enter repository
+cd experiment04
+git status
+
+# Connect remote repository
+git remote add origin https://github.com/Dhivagar1730-Nhce/experiment4.git
+git remote -v
+git branch
+git push -u origin main
+
+# Fetch remote changes
+git fetch origin
+git log --oneline --all --graph --decorate
+
+# Switch to feature branch
+git switch feature-branch
+git status
+
+# Modify feature file
+notepad file.txt
+git add .
+git commit -m "Add feature changes"
+
+# Fetch latest remote changes
+git fetch origin
+
+# Rebase feature branch onto remote main
+git rebase origin/main
+
+# CONFLICT RESOLUTION:
+# Open the conflicting file
+# Resolve conflicting content manually
+# Save and close the file
+
+notepad file.txt
+
+# Stage resolved file
+git add .
+
+# Continue rebase
+git rebase --continue
+
+# Verify rebase
+git status
+git log --oneline --all --graph --decorate
+cat file.txt
+
+# FINAL OUTPUT:
+# Successfully rebased feature-branch.
+# Working tree should be clean.
+
+
+# ==================================================
+# EXPERIMENT 5: GITHUB PUSH, PULL REQUEST AND MERGE
+# ==================================================
+
+# Create repository
+cd experiment5
+git init
+git branch -M main
+
+# Create and modify source file
+touch app.txt
+vi app.txt
+
+# Stage and commit
+git status
+git add app.txt
+git status
+git commit -m "Initial Commit"
+
+# Connect remote repository
+git remote add origin https://github.com/Dhivagar1730-Nhce/experiment05.git
+git push -u origin main
+
+# Create feature branch
+git branch feature
+git switch feature
+
+# Create feature file
+touch feature1.txt
+vi feature1.txt
+git status
+
+# Stage and commit feature
+git add feature1.txt
+git commit -m "Add new feature"
+
+# Push feature branch
+git push -u origin feature
+git status
+git log --oneline
+
+# GITHUB WEBSITE PROCEDURE:
+# Open repository on GitHub
+# Go to Pull requests
+# Click New pull request
+# Base: main
+# Compare: feature
+# Click Create pull request
+# Review changes
+# Click Merge pull request
+# Confirm merge
+
+# CONTINUE IN GIT BASH:
+
+# Switch to main branch
+git switch main
+
+# Fetch and pull remote changes
+git fetch origin
+git pull origin main
+
+# Verify files and commit history
+ls
+git log --oneline --graph --all --decorate
+git status
+
+# FINAL OUTPUT:
+# Pull request merged successfully.
+# Local repository synchronized with remote main.
+
+
+# ==================================================
+# EXPERIMENT 6: GIT CLONE, MODIFY AND PULL
+# ==================================================
+
+# Enter experiment folder
+cd exp06
+
+# Clone repository
+git clone https://github.com/Dhivagar1730-Nhce/experiment05.git
+ls
+cd experiment05
+
+# Verify remote configuration
+git remote -v
+ls
+
+# Modify existing file
+vi app.txt
+cat app.txt
+
+# Stage and commit locally
+git add app.txt
+git commit -m "updated file"
+
+# Verify status and history
+git status
+git log --oneline
+
+# Pull remote changes
+git pull origin main
+
+# Modify file again
+vi app.txt
+
+# Stage and commit changes
+git add app.txt
+git commit -m "updated changes"
+
+# Pull latest remote changes
+git pull origin main
+
+# Verify updated file
+cat app.txt
+git status
+
+# IF MERGE CONFLICT OCCURS:
+# Open app.txt
+# Resolve conflicting content manually
+# Save the file
+
+git add app.txt
+git commit -m "updated changes"
+git pull origin main
+git status
+
+# FINAL OUTPUT:
+# Updated file displayed and repository status verified.
+
+
+# ==================================================
+# END OF ALL 6 EXPERIMENTS
+# ==================================================
