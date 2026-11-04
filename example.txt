@@ -1,3 +1,423 @@
 Hi, this is a sample text 
 hello world
 
+
+
+EXPERIMENT 1 – Repository, Commit & .gitignore
+Basic Git concepts
+1. What is Git?
+Answer: Git is a distributed version control system used to track changes in source code.
+2. What is version control?
+Answer: A system that records changes to files over time.
+3. Why do we use Git?
+Answer: To track changes, maintain versions, recover previous work and collaborate.
+4. Who created Git?
+Answer: Linus Torvalds.
+5. When was Git created?
+Answer: 2005.
+6. What is a repository?
+Answer: A location where project files and their version history are stored.
+7. What are the types of repositories?
+Answer: Local repository and remote repository.
+8. What is a local repository?
+Answer: A repository stored on our computer.
+9. What is a remote repository?
+Answer: A repository hosted on a remote server, such as GitHub.
+10. What is GitHub?
+Answer: An online platform for hosting Git repositories and collaborating.
+11. What is the difference between Git and GitHub?
+Answer: Git is version control software; GitHub is an online repository hosting platform.
+12. What is a commit?
+Answer: A snapshot of changes saved in repository history.
+13. What is a commit message?
+Answer: A short description explaining the changes in a commit.
+14. What is a staging area?
+Answer: An intermediate area where selected changes are prepared before committing.
+15. What is the working directory?
+Answer: The folder where we create and modify project files.
+Git commands and .gitignore
+1. What does git init do?
+Answer: Initializes a new Git repository.
+2. What does mkdir do?
+Answer: Creates a new directory.
+3. What does cd do?
+Answer: Changes the current directory.
+4. What does touch do?
+Answer: Creates an empty file.
+5. What does vi do?
+Answer: Opens a file in the Vi text editor.
+6. What does ls -la do?
+Answer: Displays all files, including hidden files, with details.
+7. What does git status do?
+Answer: Displays the current state of the working directory and staging area.
+8. What does git add do?
+Answer: Moves changes to the staging area.
+9. What does git add . do?
+Answer: Stages changes in the current directory and its subdirectories.
+10. What does git commit -m do?
+Answer: Saves staged changes with a commit message.
+11. What does git log do?
+Answer: Displays commit history.
+12. What does git config --global user.name do?
+Answer: Sets the Git username globally.
+13. What does git config --global user.email do?
+Answer: Sets the Git email globally.
+14. What does git config --list do?
+Answer: Displays Git configuration settings.
+15. What is .git?
+Answer: A hidden directory that stores Git repository information and history.
+16. What is .gitignore?
+Answer: A file that specifies which untracked files Git should ignore.
+17. Why do we use .gitignore?
+Answer: To prevent unnecessary files, such as temporary and log files, from being tracked.
+18. What does git status --ignored do?
+Answer: Displays ignored files along with repository status.
+19. What does git ls-files do?
+Answer: Lists files tracked by Git.
+20. Are ignored files deleted from the computer?
+Answer: No. They remain in the working directory.
+21. Does .gitignore automatically untrack an already tracked file?
+Answer: No. It does not automatically untrack files already tracked by Git.
+22. What is the difference between tracked and untracked files?
+Answer: Tracked files are known to Git; untracked files are not yet tracked.
+23. What is the difference between git add and git commit?
+Answer: git add stages changes; git commit saves staged changes in repository history.
+EXPERIMENT 2 – Branching, Merging & Commit History
+Branching concepts
+1. What is a branch in Git?
+Answer: A separate line of development within a repository.
+2. Why do we create branches?
+Answer: To develop features without directly modifying the main codebase.
+3. What is the main branch?
+Answer: The primary branch containing integrated project work.
+4. What is a feature branch?
+Answer: A separate branch created to develop a particular feature.
+5. What is the difference between main and master?
+Answer: Both are names commonly used for the primary branch.
+6. Can multiple branches exist in one repository?
+Answer: Yes.
+7. What happens when we create a branch?
+Answer: Git creates a new branch reference without copying the entire project.
+8. What is branching and merging?
+Answer: Branching separates development; merging combines changes from branches.
+Branch and history commands
+1. What does git branch do?
+Answer: Lists local branches.
+2. What does git branch feature-branch do?
+Answer: Creates a branch named feature-branch.
+3. What does git checkout feature-branch do?
+Answer: Switches to the specified branch.
+4. What is the alternative to checkout for switching branches?
+Answer: git switch.
+5. What does git switch -c feature do?
+Answer: Creates and switches to a new branch named feature.
+6. What does git merge feature-branch do?
+Answer: Merges feature-branch into the current branch.
+7. From which branch should we execute merge?
+Answer: From the branch into which we want to merge the changes, usually main or master.
+8. Why do we switch to master before merging?
+Answer: Because we want to integrate the feature changes into master.
+9. What is a fast-forward merge?
+Answer: A merge where the current branch pointer moves forward without creating a merge commit.
+10. What is a merge commit?
+Answer: A commit that combines the histories of two branches.
+11. What is a merge conflict?
+Answer: A situation where Git cannot automatically combine conflicting changes.
+12. What is commit history?
+Answer: The record of commits made in a repository.
+13. What does git log --oneline do?
+Answer: Displays commit history in a compact, one-line format.
+14. What does git log --graph do?
+Answer: Displays commit history graphically.
+15. What does git log --all do?
+Answer: Displays commits reachable from all references.
+16. What does git log --oneline --graph --all do?
+Answer: Displays compact commit history with a graph of all branches.
+17. What is HEAD in Git?
+Answer: HEAD points to the currently checked-out branch or commit.
+18. What does the asterisk in git branch output indicate?
+Answer: It indicates the currently active branch.
+19. Can we merge a branch without committing its changes?
+Answer: In the experiment workflow, changes are committed before merging.
+20. What happens to the feature branch after merging?
+Answer: It remains available unless explicitly deleted.
+21. How do you verify successful merging?
+Answer: Use git log --oneline --graph --all and check the merged files.
+EXPERIMENT 3 – Git Stash & Branch Switching
+Stashing concepts
+1. What is Git stash?
+Answer: Git stash temporarily saves uncommitted changes.
+2. Why do we use Git stash?
+Answer: To save unfinished work and switch branches without committing it.
+3. What changes can Git stash save by default?
+Answer: Tracked-file modifications that are staged or unstaged.
+4. Does stash create a normal commit in branch history?
+Answer: No. It stores changes separately in the stash list.
+5. What happens to the working directory after stashing?
+Answer: The stashed changes are removed from the working directory.
+6. Can we switch branches after stashing?
+Answer: Yes.
+7. What is the difference between stash and commit?
+Answer: Stash temporarily saves unfinished work; commit records a snapshot in branch history.
+Stash commands
+1. What does git diff do?
+Answer: Displays unstaged changes compared with the index.
+2. What does git stash do?
+Answer: Temporarily saves changes and cleans the working directory of those changes.
+3. What does git stash push -m do?
+Answer: Saves changes with a descriptive stash message.
+4. What does git stash list do?
+Answer: Displays saved stash entries.
+5. What does git stash pop do?
+Answer: Restores the latest stash and removes its entry if successful.
+6. What does git stash apply do?
+Answer: Restores the latest stash but keeps it in the stash list.
+7. What is the difference between pop and apply?
+Answer: Pop restores and removes the stash entry if successful; apply restores but keeps it.
+8. What does git switch feature-branch do?
+Answer: Switches to the feature branch.
+9. What happens if stash pop causes a conflict?
+Answer: Resolve the conflict manually; the stash entry is retained if applying it was unsuccessful.
+10. How do you verify restored changes?
+Answer: Use git status and git diff.
+11. Does git stash pop delete the original file?
+Answer: No. It restores saved modifications.
+12. What is the purpose of switching branches in this experiment?
+Answer: To demonstrate moving between branches while keeping unfinished work safe.
+EXPERIMENT 4 – Fetch, Rebase & Conflict Resolution
+Fetch and rebase concepts
+1. What is a remote repository?
+Answer: A repository hosted on a server.
+2. What is origin in Git?
+Answer: The default name commonly given to a remote repository.
+3. What is fetching?
+Answer: Fetching downloads remote updates without integrating them into the current branch.
+4. What does git fetch origin do?
+Answer: Downloads commits and updates remote-tracking references from origin.
+5. Does fetch automatically merge changes?
+Answer: No.
+6. What is rebasing?
+Answer: Rebase replays local commits on top of another base.
+7. Why do we use rebase?
+Answer: To update a local branch with remote changes and maintain a linear commit history.
+8. What does git rebase origin/main do?
+Answer: Replays local commits on top of the latest origin/main.
+9. What is origin/main?
+Answer: The remote-tracking reference for the main branch on origin.
+10. What is the difference between fetch and rebase?
+Answer: Fetch downloads remote updates; rebase replays local commits onto another base.
+11. What is the difference between merge and rebase?
+Answer: Merge combines branch histories; rebase replays commits onto a new base.
+12. Does rebase create a merge commit?
+Answer: Normally, no. It creates a linear history by replaying commits.
+13. Does rebase change commit IDs?
+Answer: Yes, because the replayed commits have new parent references.
+14. What is a linear commit history?
+Answer: A commit history arranged in a straight sequence.
+15. What is a local commit?
+Answer: A commit saved in the local repository.
+16. Why do we fetch before rebasing?
+Answer: To obtain the latest remote changes before updating the local branch.
+Conflict resolution
+1. What is a merge conflict?
+Answer: A situation where Git cannot automatically combine changes.
+2. When does a conflict occur?
+Answer: When different changes affect overlapping parts of the same file.
+3. How do you identify conflicting files?
+Answer: Use git status.
+4. How do you resolve a conflict?
+Answer: Open the conflicting file, select the required content, remove conflict markers and save it.
+5. What are conflict markers?
+Answer: <<<<<<< marks one version, ======= separates versions, and >>>>>>> marks the other version.
+6. What is the next command after resolving a rebase conflict?
+Answer: git add filename, or git add .
+7. What does git rebase --continue do?
+Answer: Continues the rebase after conflicts are resolved and staged.
+8. What does git rebase --abort do?
+Answer: Cancels the rebase and restores the branch to its pre-rebase state.
+9. Should we use git commit after resolving a rebase conflict?
+Answer: No. Use git rebase --continue.
+10. What happens if another conflict occurs during rebase?
+Answer: Resolve it, stage the file and run git rebase --continue again.
+11. How do you verify successful rebase?
+Answer: Use git status and git log --oneline --all --graph --decorate.
+12. What should the working tree show after successful rebase?
+Answer: A clean working tree if there are no other changes.
+13. Can rebase be dangerous?
+Answer: Yes. It rewrites commit history, so avoid rebasing shared commits unless the workflow allows it.
+14. What does git branch -r display?
+Answer: Lists remote-tracking branches.
+15. What is the purpose of git status during conflict resolution?
+Answer: To identify conflicted files and check the current rebase state.
+EXPERIMENT 5 – GitHub Push, Pull Request & Merge
+GitHub concepts
+1. What is GitHub?
+Answer: An online platform for hosting repositories and collaborating.
+2. What is a remote repository?
+Answer: A repository stored on a remote server.
+3. What is the purpose of connecting a local repository to GitHub?
+Answer: To share and synchronize project changes.
+4. What is pushing?
+Answer: Pushing uploads local commits to a remote repository.
+5. What does git push do?
+Answer: Sends local commits to the remote repository.
+6. What does git push -u origin main do?
+Answer: Pushes main to origin and sets its upstream tracking branch.
+7. What does -u mean in the push command?
+Answer: It sets the upstream tracking reference.
+8. What is pulling?
+Answer: Pulling fetches remote changes and integrates them into the current branch.
+9. What does git pull origin main do?
+Answer: Fetches and integrates changes from remote main.
+10. What is the difference between push and pull?
+Answer: Push uploads local commits; pull downloads and integrates remote changes.
+11. What is the difference between fetch and pull?
+Answer: Fetch downloads updates without integrating them; pull downloads and integrates them.
+12. What is a Pull Request?
+Answer: A request to review and merge changes from one branch into another on GitHub.
+13. Why do we create a Pull Request?
+Answer: To review changes before merging them into the main branch.
+14. What is the base branch?
+Answer: The branch into which changes will be merged.
+15. What is the compare branch?
+Answer: The branch containing the proposed changes.
+16. What is the purpose of reviewing a Pull Request?
+Answer: To inspect code changes and identify errors before merging.
+17. What is merging in GitHub?
+Answer: Combining changes from one branch into another.
+18. What is a Merge Request?
+Answer: GitLab's commonly used term for a Pull Request-like review and merge process.
+GitHub commands and procedure
+1. What does git remote add origin URL do?
+Answer: Connects the local repository to a remote repository.
+2. What does git remote -v do?
+Answer: Displays configured remote repository URLs.
+3. What does git branch -M main do?
+Answer: Renames the current branch to main, forcing the rename if necessary.
+4. Why do we push the feature branch?
+Answer: To upload it to GitHub so a Pull Request can be created.
+5. How do you create a Pull Request?
+Answer: Open the repository on GitHub, choose the base and compare branches, and click Create Pull Request.
+6. How do you merge a Pull Request?
+Answer: Review the changes, click Merge Pull Request and confirm.
+7. What happens after merging a Pull Request?
+Answer: The feature changes become part of the base branch.
+8. Why do we switch to main after merging?
+Answer: To update the local main branch with the merged changes.
+9. Why do we execute git fetch origin after merging?
+Answer: To retrieve the latest remote updates.
+10. Why do we execute git pull origin main?
+Answer: To integrate the merged remote changes into local main.
+11. Can we create a Pull Request without pushing the feature branch?
+Answer: No. The branch must be available on GitHub.
+12. What happens if the Pull Request has conflicts?
+Answer: Resolve the conflicts before merging the Pull Request.
+13. What is the final result of Experiment 5?
+Answer: The feature branch is merged into main and the local repository is synchronized.
+EXPERIMENT 6 – Git Clone, Modify & Pull
+Cloning concepts
+1. What is Git cloning?
+Answer: Cloning creates a local copy of an existing remote repository.
+2. Why do we use git clone?
+Answer: To obtain an existing repository and work on it locally.
+3. What does git clone URL do?
+Answer: Downloads the repository, its files and commit history into a local folder.
+4. What is the difference between git clone and git init?
+Answer: Clone copies an existing repository; init creates a new empty Git repository.
+5. What happens after cloning a repository?
+Answer: A local copy is created with its remote configuration.
+6. Does cloning automatically connect to the original remote repository?
+Answer: Yes. It normally configures the remote as origin.
+7. What is the default remote name after cloning?
+Answer: origin.
+8. What does git remote -v do?
+Answer: Displays fetch and push URLs of configured remote repositories.
+9. Why do we verify remote configuration after cloning?
+Answer: To confirm that the local repository is connected to the correct remote.
+10. What is the difference between cloning and downloading a ZIP file?
+Answer: Cloning includes Git history and remote configuration; a ZIP download normally does not.
+Modifying and updating files
+1. What does cat app.txt do?
+Answer: Displays the contents of app.txt.
+2. Why do we modify app.txt?
+Answer: To demonstrate making local changes in the cloned repository.
+3. What does git add app.txt do?
+Answer: Stages the modified app.txt file.
+4. What does git commit -m do?
+Answer: Saves staged changes as a local commit.
+5. Are local commits automatically uploaded to GitHub?
+Answer: No. They remain local until pushed.
+6. Is git push required in this experiment?
+Answer: No. The experiment workflow commits locally and then pulls remote changes.
+7. How do we get the latest changes from GitHub?
+Answer: Use git pull origin main.
+8. What is the purpose of making another change directly on GitHub?
+Answer: To create a newer remote change that can be pulled locally.
+9. How do you edit a file directly on GitHub?
+Answer: Open the file, click Edit, modify it and commit the changes.
+10. What does git pull do without specifying origin and main?
+Answer: It uses the configured upstream branch, if available.
+11. What does git status do after pulling?
+Answer: Displays the current repository state.
+12. What does git log --oneline do?
+Answer: Displays a short commit history.
+13. What happens if there are no new remote changes?
+Answer: Git reports that the branch is already up to date.
+14. What happens if local and remote changes conflict?
+Answer: Git reports a conflict that must be resolved manually.
+15. How do you resolve a conflict in Experiment 6?
+Answer: Open app.txt, resolve the conflicting content, save it, stage it and complete the merge as required.
+16. What is the difference between local and remote changes?
+Answer: Local changes are made on our computer; remote changes are made in the hosted repository.
+17. What is the final result of Experiment 6?
+Answer: The cloned repository is updated with the latest remote changes.
+COMMON GIT VIVA QUESTIONS
+General concepts and command follow-ups
+1. What is the difference between CVCS and DVCS?
+Answer: CVCS stores the main repository centrally; DVCS gives each developer a complete local copy of the repository and its history.
+2. What are the three types of version control systems?
+Answer: Local VCS, Centralized VCS and Distributed VCS.
+3. What is the SHA-1 hash in Git?
+Answer: A hash used to identify Git objects, including commits.
+4. What is the default branch name in Git?
+Answer: Traditionally master; many modern repositories use main.
+5. What is the difference between git checkout and git switch?
+Answer: Both can switch branches; git switch is specifically designed for branch switching.
+6. What is the difference between git status and git log?
+Answer: Status shows the current working state; log shows commit history.
+7. What is the difference between git diff and git log?
+Answer: Diff shows file changes; log displays previous commits.
+8. What is the difference between git add . and git add filename?
+Answer: git add . stages changes in the current directory; git add filename stages a specific file.
+9. What is the difference between git merge and git pull?
+Answer: Merge combines branches; pull fetches and integrates changes from a remote repository.
+10. What is the difference between git clone and git pull?
+Answer: Clone creates a local copy; pull updates an existing local repository.
+11. What is the difference between git remote add and git clone?
+Answer: Remote add connects an existing local repository to a remote; clone copies an existing remote repository locally.
+12. What is an upstream branch?
+Answer: A remote branch associated with a local branch for tracking and synchronization.
+13. What is the purpose of git remote set-url origin URL?
+Answer: Changes the URL of an existing remote.
+14. What is a clean working tree?
+Answer: A working directory with no uncommitted changes.
+15. What is a detached HEAD state?
+Answer: A state where HEAD points directly to a commit instead of a branch.
+16. Can we delete a branch after merging?
+Answer: Yes, using git branch -d branch-name.
+17. What is the purpose of git branch -d?
+Answer: Deletes a branch that has been merged.
+18. What is a remote-tracking branch?
+Answer: A local reference representing the state of a branch in a remote repository.
+19. What happens if we try to push without committing changes?
+Answer: Uncommitted changes are not pushed.
+20. What is a distributed version control system?
+Answer: A system where each developer has a complete copy of the repository and its history.
+21. Name some alternatives to GitHub.
+Answer: GitLab and Bitbucket.
+22. What is the purpose of a meaningful commit message?
+Answer: It helps identify and understand the changes made in a commit.
+23. What is code collaboration?
+Answer: Working together with other developers on the same project.
+24. What is the main advantage of Git?
+Answer: It provides version tracking, branching, history management and collaboration.
