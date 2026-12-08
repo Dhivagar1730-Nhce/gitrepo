@@ -1,1 +1,154 @@
 This is another next sample text, for testing thats it!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Exp-7
+Question: Create an annotated tag named v1.0 for a specific commit, display its details, and verify creation.
+
+1. cd exp5
+2. git log --oneline
+3. git tag -a v1.0 "80c917c" -m "Version 1.0"
+4. git tag
+5. git show v1.0
+6. git tag -n
+7. git rev-list -n 1 v1.0
+
+--------------------------------------------------
+
+Exp-08
+Question: Inspect the commit history of a Git repository and display the five most recent commits.
+
+1. cd Git-Project
+2. git status
+3. git log
+4. git log -5
+5. git log --oneline -5
+6. git log --oneline --graph --decorate -5
+
+--------------------------------------------------
+
+Exp-09
+Question: Transfer a selected commit from a source branch to the current branch without merging the entire branch, and verify the changes.
+
+1. cd desktop
+2. mkdir exp9
+3. cd exp9
+4. git init
+5. touch e9.txt
+6. vi e9.txt
+7. git add .
+8. git commit -m "Add main source file"
+9. git status
+10. ls
+11. git log --oneline
+12. git branch feature
+13. git switch feature
+14. touch feature1.txt
+15. vi feature1.txt
+16. git add .
+17. git commit -m "Updated file"
+18. git status
+19. git log --oneline
+20. ls
+21. git switch main
+22. git cherry-pick "42559d3"
+23. ls
+24. git log --oneline
+25. git show --stat --oneline HEAD
+
+--------------------------------------------------
+
+Exp-10
+Question: Inspect a previously recorded commit ID and display its author info, date, message, and changes.
+
+1. cd desktop
+2. cd exp09
+3. git log --oneline --all
+4. git show "41794c6"
+5. git show --stat "41794c6"
+
+--------------------------------------------------
+
+Exp-11
+Question: Filter commits by author and date range, generate contributor stats, and run git blame on a file.
+
+1. cd GitProject
+2. git status
+3. git log --author="dhivagar" --since="2026-10-24" --until="2026-11-18"
+4. git shortlog -sne --all
+5. ls
+6. git blame newfile.txt
+7. git log --pretty=format:"%h|%an|%ad|%s" --date=short -- newfile.txt
+
+--------------------------------------------------
+
+Exp-12
+Question: Revert changes introduced by a specific commit while preserving the repository history, and verify the resulting commit log.
+
+1. cd desktop
+2. cd GitProject
+3. git status
+4. touch file.txt
+5. vi file.txt
+6. git add file.txt
+7. git commit -m "Added file.txt with incorrect commit"
+8. git log --oneline
+9. git revert "c729283"
+10. git log --oneline
+
