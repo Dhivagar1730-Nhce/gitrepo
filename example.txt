@@ -87,6 +87,395 @@ hello world
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+==================================================
+PART 1: POSSIBLE VIVA QUESTIONS & ANSWERS (EXP 7 TO 12)
+==================================================
+
+--- EXP-7: Git Tagging ---
+
+Q1. What is a Git tag, and why do we use it?
+A1. A Git tag is a static pointer to a specific commit in history, typically used to mark release versions (e.g., v1.0, v2.0). Unlike branches, tags do not move when new commits are made.
+
+Q2. What is the difference between a lightweight tag and an annotated tag?
+A2. A lightweight tag is just a name pointing directly to a commit ID. An annotated tag (created with `-a`) is stored as a full Git object containing the tagger's name, email, date, and a tagging message.
+
+Q3. How do you view the details of an annotated tag?
+A3. Using `git show <tag_name>` (e.g., `git show v1.0`).
+
+Q4. What does `git tag -n` do?
+A4. It lists all tags along with the first line of their annotation message.
+
+Q5. What is the purpose of `git rev-list -n 1 v1.0`?
+A5. It resolves the tag `v1.0` and prints the exact full SHA-1 commit hash it points to.
+
+--------------------------------------------------
+
+--- EXP-08: Inspecting Commit History ---
+
+Q1. What is the difference between `git log` and `git log --oneline`?
+A1. `git log` displays full commit details (full 40-character hash, author, date, and full commit message), whereas `git log --oneline` condenses each commit into a single line showing only the short 7-character hash and commit title.
+
+Q2. How do you limit the output of `git log` to only the last 5 commits?
+A2. Using `-5` or `-n 5` (e.g., `git log -5` or `git log --oneline -5`).
+
+Q3. What do the `--graph` and `--decorate` flags do in `git log`?
+A3. `--graph` draws an ASCII text-based tree showing branch and merge history, while `--decorate` displays branch names, tags, and HEAD pointers next to the commits.
+
+--------------------------------------------------
+
+--- EXP-09: Git Cherry-Pick ---
+
+Q1. What is `git cherry-pick`?
+A1. `git cherry-pick` is a command used to apply the changes introduced by a specific commit (or range of commits) from one branch onto the current active branch without merging the entire branch.
+
+Q2. When would you use `git cherry-pick` instead of `git merge`?
+A2. When you only need a specific bug fix or single feature commit from another branch, and merging the whole branch would pull in unfinished or unwanted work.
+
+Q3. Does `git cherry-pick` keep the same commit hash?
+A3. No. It applies the same code changes on top of the current branch, creating a brand-new commit with a new commit ID.
+
+Q4. How do you cherry-pick a range of commits?
+A4. Using `git cherry-pick <start_commit>^..<end_commit>` (the `^` ensures the start commit itself is included).
+
+--------------------------------------------------
+
+--- EXP-10: Inspecting a Specific Commit ---
+
+Q1. Which command displays the metadata and diff (code changes) of a specific commit?
+A1. `git show <commit_id>`.
+
+Q2. What information is displayed in the output of `git show <commit_id>`?
+A2. It displays the full commit hash, Author name and email, Commit date, Commit message, and the line-by-line diff of changes made.
+
+Q3. What is the difference between `git show <commit_id>` and `git show --stat <commit_id>`?
+A3. `git show` prints the full line-by-line code diff, whereas `--stat` shows only a summary of which files were modified and how many lines were inserted or deleted.
+
+--------------------------------------------------
+
+--- EXP-11: Repository Analysis & Git Blame ---
+
+Q1. How do you filter commits by a specific author and date range?
+A1. Using `git log --author="<name>" --since="YYYY-MM-DD" --until="YYYY-MM-DD"`.
+
+Q2. What does `git shortlog -sne --all` do?
+A2. It summarizes commit history by contributor across all branches (`--all`), sorting by commit count (`-n`), showing the count (`-s`), and displaying each author's email (`-e`).
+
+Q3. What is `git blame` used for?
+A3. `git blame <filename>` annotates every line in a file with the commit ID, author name, and timestamp of the last modification made to that specific line.
+
+Q4. Explain the placeholders in `git log --pretty=format:"%h|%an|%ad|%s"`.
+A4. `%h` = abbreviated commit hash, `%an` = author name, `%ad` = author date, `%s` = commit subject/message.
+
+--------------------------------------------------
+
+--- EXP-12: Reverting Commits Safely ---
+
+Q1. What does `git revert <commit_id>` do?
+A1. It creates a new commit that undoes the exact changes introduced by the specified commit, without deleting any existing commits from the history.
+
+Q2. What is the difference between `git revert` and `git reset`?
+A2. `git revert` preserves project history by adding a new inverse commit (safe for shared/remote branches). `git reset` moves the branch pointer backward and erases commits from history (unsafe for shared branches).
+
+Q3. Why is `git revert` preferred in collaborative repositories?
+A3. Because it does not rewrite commit history, preventing conflicts for other team members who have already pulled the branch.
+
+==================================================
+PART 2: QUICK REVISION COMMANDS TABLE (ALL EXPS)
+==================================================
+
+Exp    | Command                                                        | Purpose
+-------+----------------------------------------------------------------+--------------------------------------------------------------
+Exp-7  | git log --oneline                                              | View compact commit history to get commit ID
+Exp-7  | git tag -a v1.0 "<commit_id>" -m "Version 1.0"                 | Create an annotated tag on a specific commit
+Exp-7  | git tag                                                        | List all tags in the repository
+Exp-7  | git show v1.0                                                  | Display tag metadata and associated commit details
+Exp-7  | git tag -n                                                     | List tags along with their annotation messages
+Exp-7  | git rev-list -n 1 v1.0                                         | Display the full commit hash pointed to by tag v1.0
+-------+----------------------------------------------------------------+--------------------------------------------------------------
+Exp-08 | git status                                                     | Check current branch and working tree status
+Exp-08 | git log                                                        | View full detailed commit history
+Exp-08 | git log -5                                                     | Display the 5 most recent commits in full format
+Exp-08 | git log --oneline -5                                           | Display the 5 most recent commits in single-line format
+Exp-08 | git log --oneline --graph --decorate -5                        | Display 5 recent commits with ASCII branch graph & pointers
+-------+----------------------------------------------------------------+--------------------------------------------------------------
+Exp-09 | git branch feature                                             | Create a new branch named 'feature'
+Exp-09 | git switch feature                                             | Switch to the 'feature' branch (also: git checkout feature)
+Exp-09 | git cherry-pick "<commit_id>"                                  | Copy a specific commit from another branch into current branch
+Exp-09 | git show --stat --oneline HEAD                                 | Verify the latest commit's summary and file change stats
+-------+----------------------------------------------------------------+--------------------------------------------------------------
+Exp-10 | git log --oneline --all                                        | View compact commit history across all branches
+Exp-10 | git show "<commit_id>"                                         | Inspect author, date, message, and full diff of a commit
+Exp-10 | git show --stat "<commit_id>"                                  | Inspect commit details with file insertion/deletion summary
+-------+----------------------------------------------------------------+--------------------------------------------------------------
+Exp-11 | git log --author="<name>" --since="<date>" --until="<date>"    | Filter commits by author name and date range
+Exp-11 | git shortlog -sne --all                                        | Generate sorted contributor commit counts with emails
+Exp-11 | git blame <filename>                                           | Show line-by-line commit ID, author, and date for a file
+Exp-11 | git log --pretty=format:"%h|%an|%ad|%s" --date=short -- <file> | Display custom-formatted commit history for a specific file
+-------+----------------------------------------------------------------+--------------------------------------------------------------
+Exp-12 | git revert "<commit_id>"                                       | Undo a specific commit by creating a new reverse commit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Exp-7: Annotated Tag
+1. Open `exp5`
+2. View commit IDs (`git log --oneline`)
+3. Create tag `v1.0` (`git tag -a`)
+4. List tags (`git tag`)
+5. View tag details (`git show v1.0`)
+6. Verify tag message (`git tag -n`)
+7. Resolve tag commit hash (`git rev-list`)
+
+--------------------------------------------------
+
+Exp-08: Commit History
+1. Open `Git-Project`
+2. Check status (`git status`)
+3. View full log (`git log`)
+4. Limit to 5 commits (`git log -5`)
+5. View 1-line log (`git log --oneline -5`)
+6. View branch graph (`--graph --decorate`)
+
+--------------------------------------------------
+
+Exp-09: Git Cherry-Pick
+1. Create & open `exp9`
+2. Init Git (`git init`)
+3. Create & edit `e9.txt`
+4. Stage & commit on `main`
+5. Create & switch to `feature`
+6. Create & edit `feature1.txt`
+7. Stage & commit on `feature`
+8. Switch back to `main`
+9. Cherry-pick commit ID (`git cherry-pick`)
+10. Verify files & log (`ls`, `git log`, `git show --stat`)
+
+--------------------------------------------------
+
+Exp-10: Inspect Specific Commit
+1. Open `exp09`
+2. View all commits (`git log --oneline --all`)
+3. Pick target commit ID
+4. View author, date & diff (`git show`)
+5. View file change summary (`git show --stat`)
+
+--------------------------------------------------
+
+Exp-11: Repo Analysis & Git Blame
+1. Open `GitProject`
+2. Check status (`git status`)
+3. Filter by author & date (`git log --author --since --until`)
+4. View contributor stats (`git shortlog -sne --all`)
+5. Check line authorship (`git blame`)
+6. View custom log (`--pretty=format`)
+
+--------------------------------------------------
+
+Exp-12: Revert Commit
+1. Open `GitProject`
+2. Check status (`git status`)
+3. Create & edit `file.txt`
+4. Stage & commit (`git add`, `git commit`)
+5. Get commit ID (`git log --oneline`)
+6. Undo commit (`git revert`)
+7. Verify updated log (`git log --oneline`)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 EXPERIMENT 1 – Repository, Commit & .gitignore
 Basic Git concepts
 1. What is Git?
